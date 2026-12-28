@@ -30,3 +30,11 @@ dist-ssr
 .claude/skills/
 .claude/agents/
 .impeccable/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+*.tfvars
