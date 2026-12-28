@@ -1,4 +1,4 @@
-import logo from '../assets/inivia-logo.png'
+import logo from '../assets/inivia-logo.min.png'
 import { secciones } from '../data/secciones'
 
 export function PiePagina() {
@@ -9,9 +9,10 @@ export function PiePagina() {
           <img
             src={logo}
             alt="Inivia"
-            width={2172}
-            height={724}
-            className="h-9 w-auto mix-blend-multiply brightness-[1.06] contrast-[1.15]"
+            width={316}
+            height={132}
+            loading="lazy"
+            className="h-9 w-auto"
           />
           <p className="mt-2 text-tinta-suave">Cercana, curiosa y sin miedo al examen.</p>
         </div>

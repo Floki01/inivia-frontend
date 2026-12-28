@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react'
-import logo from '../assets/inivia-logo.png'
+import { useEffect, useRef, useState } from 'react'
+import logo from '../assets/inivia-logo.min.png'
 import { secciones } from '../data/secciones'
 import { useSeccionActiva } from '../hooks/useSeccionActiva'
 import { BotonEmpezar } from './BotonEmpezar'
@@ -10,6 +10,7 @@ export function AppBar() {
   const activa = useSeccionActiva(ids)
   const [abierto, setAbierto] = useState(false)
   const [conBorde, setConBorde] = useState(false)
+  const botonMenu = useRef<HTMLButtonElement>(null)
 
   useEffect(() => {
     const alDesplazar = () => setConBorde(window.scrollY > 8)
@@ -20,7 +21,12 @@ export function AppBar() {
 
   useEffect(() => {
     if (!abierto) return
-    const alTeclear = (e: KeyboardEvent) => e.key === 'Escape' && setAbierto(false)
+    // Al cerrar con Escape el menú pasa a inert: el foco vuelve al botón para no perderse
+    const alTeclear = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      setAbierto(false)
+      botonMenu.current?.focus()
+    }
     window.addEventListener('keydown', alTeclear)
     return () => window.removeEventListener('keydown', alTeclear)
   }, [abierto])
@@ -36,9 +42,9 @@ export function AppBar() {
           <img
             src={logo}
             alt=""
-            width={2172}
-            height={724}
-            className="h-9 w-auto mix-blend-multiply brightness-[1.06] contrast-[1.15] lg:h-11"
+            width={316}
+            height={132}
+            className="h-9 w-auto lg:h-11"
           />
         </a>
 
@@ -65,6 +71,7 @@ export function AppBar() {
         </div>
 
         <button
+          ref={botonMenu}
           type="button"
           onClick={() => setAbierto((v) => !v)}
           aria-expanded={abierto}

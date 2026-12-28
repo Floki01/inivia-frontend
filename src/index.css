@@ -20,19 +20,31 @@
     @apply flex min-h-dvh flex-col;
   }
 
+  /* El color del foco cambia por superficie: sobre azul se usa --foco: blanco */
   :focus-visible {
-    @apply outline-3 outline-offset-3 outline-azul;
+    outline: 3px solid var(--foco, var(--color-azul));
+    outline-offset: 3px;
   }
 
+  ::selection {
+    background-color: var(--color-amarillo);
+    color: var(--color-tinta);
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Movimiento reducido: sin desplazamiento suave. Cada componente define
+     su alternativa (fundidos en vez de deslizamientos), sin apagar todo. */
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
-    }
-    *,
-    *::before,
-    *::after {
-      animation-duration: 0.01ms !important;
-      transition-duration: 0.01ms !important;
     }
   }
 }
@@ -60,23 +72,56 @@ html {
   }
 }
 
-/* Animación al desplazarse (ver src/hooks/useRevelar.ts) */
-[data-revelar] {
-  opacity: 0;
-  translate: 0 1.5rem;
+/*
+ * Animación al desplazarse (ver src/hooks/useRevelar.ts).
+ * Solo oculta cuando hay JS (clase .js en <html>), así el contenido nunca
+ * queda invisible sin JS, al imprimir o para lectores que no desplazan.
+ */
+.js [data-revelar] {
   transition:
     opacity 0.6s ease-out,
     translate 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
   transition-delay: calc(var(--i, 0) * 90ms);
 }
-[data-revelar][data-visible] {
-  opacity: 1;
-  translate: 0 0;
+.js [data-revelar]:not([data-visible]) {
+  opacity: 0;
+  translate: 0 1.5rem;
 }
 @media (prefers-reduced-motion: reduce) {
-  [data-revelar] {
+  .js [data-revelar] {
+    transition: opacity 0.4s ease-out;
+  }
+  .js [data-revelar]:not([data-visible]) {
+    translate: none;
+  }
+}
+@media print {
+  .js [data-revelar]:not([data-visible]) {
     opacity: 1;
     translate: none;
-    transition: none;
   }
+}
+
+/* Entrada del hero: solo desplazamiento, sin opacidad, para no retrasar el LCP */
+@keyframes llegar {
+  from {
+    translate: 0 1rem;
+  }
+}
+.entrada {
+  animation: llegar 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  .entrada {
+    animation: none;
+  }
+}
+
+/* Carrusel sin barra visible: los puntos indican la posición */
+.sin-barra {
+  scrollbar-width: none;
+}
+.sin-barra::-webkit-scrollbar {
+  display: none;
 }

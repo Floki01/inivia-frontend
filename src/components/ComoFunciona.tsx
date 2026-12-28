@@ -25,6 +25,7 @@ export function ComoFunciona() {
         <ol className="relative mt-12 grid gap-10 lg:mt-16 lg:grid-cols-3 lg:gap-12">
           <span
             aria-hidden="true"
+            data-impeccable-ignore="repeating-stripes-gradient"
             className="linea-calle absolute top-2 bottom-2 left-[1.25rem] w-1 lg:top-[1.25rem] lg:right-0 lg:bottom-auto lg:left-0 lg:h-1 lg:w-auto"
           />
           {pasos.map((p, i) => (

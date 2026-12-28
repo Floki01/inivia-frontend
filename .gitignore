@@ -25,3 +25,8 @@ dist-ssr
 
 # Configuración local de Claude Code
 .claude/settings.local.json
+
+# Skills y agentes de Claude Code (Impeccable)
+.claude/skills/
+.claude/agents/
+.impeccable/
