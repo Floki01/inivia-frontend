@@ -1,7 +1,7 @@
 import { SenalGiro } from './SenalGiro'
 
 /** Destino del CTA: reemplazar por la URL real de la app cuando exista. */
-export const URL_APP = "#pregunta"
+export const URL_APP = "#prueba"
 
 type Props = { className?: string; compacto?: boolean }
 

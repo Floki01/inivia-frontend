@@ -18,21 +18,20 @@ export const PreguntaPrueba = forwardRef<HTMLDivElement>(function PreguntaPrueba
   const acerto = elegida === CORRECTA
 
   return (
-    <section id="pregunta" aria-labelledby={tituloId} className="scroll-mt-6 py-16 lg:py-28">
-      <div className="mx-auto grid max-w-6xl gap-10 px-5 sm:px-8 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
-        <div>
+    <section id="prueba" aria-labelledby={tituloId} className="py-16 lg:py-28">
+      <div className="mx-auto grid max-w-6xl gap-10 px-5 sm:px-8 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+        <div data-revelar className="lg:pt-4">
           <h2 id={tituloId} className="max-w-[16ch] text-titulo font-black">
             Prueba con una pregunta del examen
           </h2>
           <p className="mt-4 max-w-[38ch] text-lg leading-relaxed text-tinta-suave">
             Así practicas en Inivia: respondes, ves si acertaste y entiendes por qué.
           </p>
-          <SenalGiro className="mt-10 hidden size-40 lg:block" />
         </div>
 
-        <div className="rounded-pieza border-2 border-tinta bg-crema p-5 sm:p-8">
+        <div data-revelar style={{ '--i': 1 } as React.CSSProperties} className="rounded-pieza border-2 border-tinta bg-crema p-5 sm:p-8">
           <div className="flex items-center gap-4">
-            <SenalGiro className="size-16 shrink-0 lg:hidden" />
+            <SenalGiro className="size-16 shrink-0 sm:size-20" />
             <p className="text-xl font-bold sm:text-2xl">¿Qué te indica esta señal amarilla en forma de rombo?</p>
           </div>
 

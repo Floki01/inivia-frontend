@@ -8,9 +8,9 @@ const pantallas = [
 
 export function DemoApp() {
   return (
-    <section aria-labelledby="demo-titulo" className="bg-arena py-14 lg:py-24">
+    <section id="la-app" aria-labelledby="demo-titulo" className="bg-arena py-16 lg:py-28">
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <h2 id="demo-titulo" className="max-w-[22ch] text-titulo font-black">
+        <h2 id="demo-titulo" data-revelar className="max-w-[22ch] text-titulo font-black">
           Así se ve Inivia en tu celular
         </h2>
       </div>
@@ -24,9 +24,11 @@ export function DemoApp() {
               i === 1 ? 'lg:-translate-y-6 lg:w-[16.5rem]' : ''
             }`}
           >
-            <Telefono pantalla={p.nombre} />
-            <h3 className="mt-5 text-xl font-bold">{p.nombre}</h3>
-            <p className="mt-1 max-w-[30ch] text-tinta-suave">{p.texto}</p>
+            <div data-revelar style={{ '--i': i } as React.CSSProperties}>
+              <Telefono pantalla={p.nombre} />
+              <h3 className="mt-5 text-xl font-bold">{p.nombre}</h3>
+              <p className="mt-1 max-w-[30ch] text-tinta-suave">{p.texto}</p>
+            </div>
           </li>
         ))}
       </ul>
