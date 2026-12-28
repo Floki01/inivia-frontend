@@ -1,0 +1,35 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens de Inivia.
+ * Los colores son provisionales: se reemplazan con los del diseño.
+ * Uso: bg-primary, text-foreground, border-muted, etc.
+ */
+@theme {
+  --color-primary: #1f2937;
+  --color-secondary: #6b7280;
+  --color-accent: #f59e0b;
+  --color-background: #ffffff;
+  --color-foreground: #111827;
+  --color-muted: #f3f4f6;
+
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/*
+ * Mobile-first: los estilos base son para móvil y se amplían con
+ * los breakpoints de Tailwind (sm: 640px, md: 768px, lg: 1024px, xl: 1280px).
+ */
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply min-h-dvh bg-background font-sans text-foreground antialiased;
+  }
+
+  #root {
+    @apply flex min-h-dvh flex-col;
+  }
+}
