@@ -10,7 +10,8 @@
   --color-azul: #2b63e8;     /* marca, fondos fuertes */
   --color-verde: #26c75a;    /* respuesta correcta, CTA */
   --color-amarillo: #f6b92b; /* alertas, destacados */
-  --color-crema: #f5f3ee;    /* fondo base */
+  --color-blanco: #ffffff;   /* fondo base de la web */
+  --color-crema: #f5f3ee;    /* fondo base en la app, superficies cálidas */
   --color-arena: #e8e4dc;    /* tarjetas */
   --color-cielo: #dfe6f8;    /* bloques suaves */
   --color-rojo: #e5484d;     /* solo respuesta incorrecta */

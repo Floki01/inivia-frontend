@@ -13,7 +13,7 @@
   }
 
   body {
-    @apply min-h-dvh bg-crema font-sans text-tinta antialiased;
+    @apply min-h-dvh bg-blanco font-sans text-tinta antialiased;
   }
 
   #root {
