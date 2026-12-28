@@ -1,20 +1,6 @@
 @import "tailwindcss";
-
-/*
- * Design tokens de Inivia.
- * Los colores son provisionales: se reemplazan con los del diseño.
- * Uso: bg-primary, text-foreground, border-muted, etc.
- */
-@theme {
-  --color-primary: #1f2937;
-  --color-secondary: #6b7280;
-  --color-accent: #f59e0b;
-  --color-background: #ffffff;
-  --color-foreground: #111827;
-  --color-muted: #f3f4f6;
-
-  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-}
+@import "@fontsource-variable/source-sans-3";
+@import "./styles/theme.css";
 
 /*
  * Mobile-first: los estilos base son para móvil y se amplían con
@@ -23,13 +9,30 @@
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
   }
 
   body {
-    @apply min-h-dvh bg-background font-sans text-foreground antialiased;
+    @apply min-h-dvh bg-crema font-sans text-tinta antialiased;
   }
 
   #root {
     @apply flex min-h-dvh flex-col;
+  }
+
+  :focus-visible {
+    @apply outline-3 outline-offset-3 outline-azul;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
   }
 }

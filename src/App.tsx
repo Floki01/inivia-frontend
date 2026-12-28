@@ -1,19 +1,35 @@
+import { useEffect, useRef, useState } from 'react'
+import { BarraCtaMovil } from './components/BarraCtaMovil'
+import { DemoApp } from './components/DemoApp'
+import { Hero } from './components/Hero'
+
 function App() {
+  const ctaRef = useRef<HTMLDivElement>(null)
+  const [ctaFueraDeVista, setCtaFueraDeVista] = useState(false)
+
+  useEffect(() => {
+    const el = ctaRef.current
+    if (!el) return
+    const obs = new IntersectionObserver(([e]) => setCtaFueraDeVista(!e.isIntersecting))
+    obs.observe(el)
+    return () => obs.disconnect()
+  }, [])
+
   return (
-    <main className="mx-auto flex w-full max-w-md flex-1 flex-col items-center justify-center gap-4 px-4 py-8 text-center sm:max-w-2xl sm:px-6 lg:max-w-5xl lg:px-8">
-      <h1 className="text-3xl font-bold text-primary sm:text-4xl lg:text-5xl">
-        Inivia
-      </h1>
-      <p className="text-base text-secondary sm:text-lg">
-        React + Vite + Tailwind, mobile-first.
-      </p>
-      <button
-        type="button"
-        className="w-full rounded-xl bg-accent px-6 py-3 font-semibold text-foreground sm:w-auto"
-      >
-        Empezar
-      </button>
-    </main>
+    <>
+      <Hero ref={ctaRef} />
+      <main className="flex-1">
+        <DemoApp />
+
+        {/* Tercera sección: reservada, contenido por definir */}
+        <section
+          id="empezar"
+          aria-label="Sección por definir"
+          className="min-h-[50vh] pb-24 sm:pb-0"
+        />
+      </main>
+      <BarraCtaMovil visible={ctaFueraDeVista} />
+    </>
   )
 }
 

@@ -1,0 +1,36 @@
+/*
+ * Inivia — tokens de diseño
+ * Fuente: src/assets/design-paleta.png
+ *
+ * Cada color genera clases de Tailwind: bg-azul, text-tinta, border-arena…
+ */
+@theme {
+  /* Paleta de marca */
+  --color-tinta: #1c1c1e;    /* textos y mascota */
+  --color-azul: #2b63e8;     /* marca, fondos fuertes */
+  --color-verde: #26c75a;    /* respuesta correcta, CTA */
+  --color-amarillo: #f6b92b; /* alertas, destacados */
+  --color-crema: #f5f3ee;    /* fondo base */
+  --color-arena: #e8e4dc;    /* tarjetas */
+  --color-cielo: #dfe6f8;    /* bloques suaves */
+  --color-rojo: #e5484d;     /* solo respuesta incorrecta */
+
+  /* Tonos de apoyo derivados */
+  --color-tinta-suave: #55555c; /* texto secundario sobre crema (contraste AA) */
+  --color-verde-hover: #1fb04f;
+
+  /* Tipografía: Source Sans 3 — Black/Bold titulares, Regular explicaciones */
+  --font-sans: "Source Sans 3 Variable", "Source Sans 3", system-ui, sans-serif;
+
+  /* Escala de titulares (mobile-first, crecen con clamp) */
+  --text-display: clamp(2.75rem, 11vw, 5.5rem);
+  --text-display--line-height: 0.95;
+  --text-display--letter-spacing: -0.035em;
+  --text-titulo: clamp(1.875rem, 6vw, 3rem);
+  --text-titulo--line-height: 1.05;
+  --text-titulo--letter-spacing: -0.025em;
+
+  /* Radios: grandes para piezas de marca, pequeños para detalles */
+  --radius-pieza: 1.75rem;
+  --radius-boton: 1rem;
+}
